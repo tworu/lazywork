@@ -1,0 +1,38 @@
+[package]
+name = "lazywork"
+version = "0.1.0"
+edition = "2021"
+description = "GPU-accelerated window change monitor with Vision AI and Telegram alerts"
+
+[dependencies]
+# Config
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+
+# Window capture
+xcap = "0.9"
+
+# GPU compute
+wgpu = { version = "24", features = ["vulkan-portability"] }
+bytemuck = { version = "1", features = ["derive"] }
+pollster = "0.4"
+
+# Image processing
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+# HTTP & encoding
+reqwest = { version = "0.12", features = ["blocking", "multipart", "json"] }
+base64 = "0.22"
+serde_json = "1"
+
+# Logging & errors
+log = "0.4"
+env_logger = "0.11"
+anyhow = "1"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"

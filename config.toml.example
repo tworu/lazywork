@@ -1,0 +1,29 @@
+# LazyWork Configuration
+# =====================
+
+# Telegram Bot credentials
+telegram_bot_token = "<FILL IN>"
+telegram_chat_id = "<FILL IN>"
+
+# Vision API settings
+vision_api_url = "http://localhost:11434"
+vision_model = "llama3.2-vision"
+
+# How often to check for changes (seconds)
+check_interval_seconds = 10
+
+# Target selection
+# ----------------
+# On Wayland (KDE/GNOME), native windows (like Chromium/PWAs) are often invisible to window-listing tools.
+# In such cases, use target_monitor_index to watch an entire monitor.
+
+# Substring to match in window titles (requires X11 or XWayland)
+target_window_title = "<FILL IN>"
+
+# Index of the monitor to monitor (0, 1, 2...)
+# If set, this OVERRIDES target_window_title.
+# Unused if commented out.
+target_monitor_index = 1
+
+# Pixel difference threshold (0.0 - 1.0, lower = more sensitive)
+diff_threshold = 0.02
