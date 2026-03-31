@@ -33,7 +33,7 @@ pub fn describe_change(api_url: &str, model: &str, image_png: &[u8]) -> Result<S
         "messages": [
             {
                 "role": "system",
-                "content": "You are a concise visual change detector. Describe what changed in this screenshot region in 1-2 short sentences. Focus on what appeared, disappeared, or moved. Be specific but brief."
+                "content": "You are a concise visual change detector. Describe what changed in this screenshot region in 1-2 short sentences. Focus on what appeared, disappeared, or moved. Be specific but brief. Ignore things like taskbar, clock, and mouse cursor"
             },
             {
                 "role": "user",
